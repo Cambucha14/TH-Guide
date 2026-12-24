@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор аренды в Таиланде: сравнить квартиры и дома</title>
+<meta name="description" content="Сравните до трёх вариантов аренды в Таиланде: счета, депозит, деньги на заселение и что будет, если съехать раньше срока договора.">
+<meta name="author" content="ARENTA">
+<style>
+:root{--ink:#16202b;--mut:#5a6672;--line:#d3dae0;--blue:#0b57c2;--mark:#ffe27a;--bad:#b3261e;--n:2}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI","Leelawadee UI","Noto Sans Thai",sans-serif}
+main{max-width:940px;margin:0 auto;padding:20px 20px 56px}
+h1{font-size:30px;line-height:1.15;margin:18px 0 8px;letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.25;margin:40px 0 4px}
+p{margin:0 0 8px;max-width:62ch}
+a{color:var(--blue)}
+button{font:inherit;color:var(--blue);background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+button:hover,a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input{font:inherit;color:inherit;border:0;border-bottom:1px solid #8b97a3;border-radius:0;background:transparent;height:44px;padding:0 4px;width:100%;min-width:0;text-align:right;font-variant-numeric:tabular-nums}
+input::placeholder{color:#6f7b87;opacity:1}
+input[aria-invalid=true]{border-bottom:2px solid var(--bad);color:var(--bad)}
+input[readonly]{border-bottom-style:dotted;color:var(--mut)}
+.langs{display:flex;gap:18px;font-size:15px}
+.langs button{padding:4px 0}
+.langs [aria-pressed=true]{color:var(--ink);text-decoration:none;font-weight:650}
+.acts{display:flex;flex-wrap:wrap;gap:0 22px}
+.stay{max-width:calc(360px + var(--n)*200px);display:flex;align-items:baseline;gap:8px;margin:14px 0 4px;font-size:18px}
+.stay input{width:64px;text-align:center}
+.stay button{margin-left:auto;font-size:16px}
+.sheet{max-width:calc(360px + var(--n)*200px)}
+.row{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(var(--n),minmax(0,1fr));column-gap:18px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}
+.row input{border-bottom-color:transparent}
+.row:hover input:not([aria-invalid=true]),.row input:focus{border-bottom-color:#8b97a3}
+.lab small{color:var(--mut);font-size:14px;white-space:nowrap}#tog{text-align:left}
+.head{position:sticky;top:0;background:#fff;z-index:2;border-bottom:2px solid var(--ink);align-items:end}
+.head input{font-weight:650;text-overflow:ellipsis}
+.head .sub{display:flex;justify-content:flex-end;gap:12px;font-size:14px;padding:0 4px 4px;min-height:24px}
+.head .sub button{padding:0}
+.grp{font-weight:650;padding:18px 0 4px;border-bottom:1px solid var(--line)}
+.val{text-align:right;padding:8px 4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.val small{display:block;color:var(--mut);font-size:13px;line-height:1.25}
+.best{background:var(--mark);font-weight:700}.best small{font-weight:400;color:var(--ink)}
+.neg{color:var(--bad);font-weight:650}
+.first{border-top:2px solid var(--ink)}
+.total{position:sticky;bottom:0;background:#fff;z-index:1;border-bottom:2px solid var(--ink);font-weight:650;font-size:18px}
+.say{margin-top:22px}
+.say p:first-child{font-size:21px;line-height:1.35;font-weight:650}
+.note{color:var(--mut);font-size:15px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.money{display:flex;flex-wrap:wrap;gap:4px 28px;margin:6px 0 10px}
+.money label{flex:1 1 210px;max-width:290px;font-size:15px;color:var(--mut)}
+.money input{color:var(--ink);font-size:18px;text-align:left;padding:0}
+details{margin-top:36px}summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:650}
+details ul{margin:0;padding-left:20px;max-width:66ch}details li{margin-bottom:6px}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:640px){
+ main{padding:12px 16px 40px}h1{font-size:26px;margin-top:12px}
+ .row{grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:12px;padding-top:7px}
+ .row>.lab{grid-column:1/-1;font-size:15px;line-height:1.3}
+ .row input{border-bottom-color:#b4bdc6;height:42px}
+ .head>.lab:empty{display:none}.head{padding-top:0}.val{padding:3px 4px 8px}
+ .total{font-size:17px}.say p:first-child{font-size:19px}.n3 .head input,.n3 .head .val{font-size:13px;padding:0 2px}.n3 .head .sub{flex-wrap:wrap;gap:0 8px;font-size:13px}.n3 .total{font-size:15px}
+}
+@media print{button,.langs,.check input{display:none!important}.head,.total{position:static}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="langs" id="langs"></div>
+<h1 id="h1">Какая аренда в Таиланде выйдет дешевле</h1>
+<p id="intro">Впишите, что знаете из объявлений. Пустая клетка значит «не знаю», ноль значит «входит в аренду».</p>
+<noscript><p>Для расчёта нужен JavaScript. JavaScript is required. ต้องเปิดใช้ JavaScript</p></noscript>
+<div class="acts" id="acts"></div>
+<p class="note" id="msg" role="status"></p>
+<div class="stay"><label for="stay" id="stayA"></label><input id="stay" inputmode="numeric" maxlength="4"><span id="stayB"></span><button id="add"></button></div>
+<div class="sheet" id="sheet" role="table"></div>
+<div class="say" id="say" aria-live="polite"></div>
+<section id="early"><h2 id="earlyH"></h2><p id="earlyP"></p><div class="sheet" id="earlyT" role="table"></div>
+<label class="check"><input type="checkbox" id="lose"><span id="loseL"></span></label><p class="note" id="half"></p></section>
+<section><h2 id="budH"></h2><div class="money"><label><span id="budL"></span><input id="budget" inputmode="decimal" maxlength="14"></label><label><span id="cashL"></span><input id="cash" inputmode="decimal" maxlength="14"></label></div><div class="sheet" id="budT" role="table"></div></section>
+<details><summary id="howH"></summary><ul id="how"></ul></details>
+<footer id="foot"></footer>
+</main>
+<script>
+const T={
+ru:{title:'Калькулятор аренды в Таиланде: сравнить квартиры и дома',h1:'Какая аренда в Таиланде выйдет дешевле',
+intro:'Впишите, что знаете из объявлений. Пустая клетка значит «не знаю», ноль значит «входит в аренду».',
+ex:'Показать на примере',copy:'Скопировать ссылку',print:'Печать',clear:'Очистить',undo:'Вернуть как было',
+copied:'Ссылка с вашими цифрами скопирована.',nocopy:'Браузер не дал скопировать. Возьмите ссылку из адресной строки.',cleared:'Всё стёрто.',shared:'Открыт расчёт по ссылке.',
+exNote:'Одна и та же квартира в Джомтьене: договор на полгода и на год. Цены из объявления на 24 декабря 2026. Счетов в объявлении нет, поэтому клетки пустые.',
+exA:'Laguna 3, полгода',exB:'Laguna 3, год',
+stayA:'Проживу',stayB:'мес.',add:'Добавить вариант',del:'убрать',ad:'объявление',home:'Вариант',
+f:{rent:'Аренда в месяц, ฿',term:'Срок договора, мес.',deposit:'Депозит, в месяцах аренды',prepay:'Аренда вперёд при въезде, мес.',power:'Электричество в месяц, ฿',water:'Вода в месяц, ฿',net:'Интернет в месяц, ฿',trips:'Поездки в месяц, ฿',kwh:'Расход, кВт·ч в месяц',tariff:'Цена за кВт·ч, ฿',tripCost:'Туда и обратно, ฿',tripDays:'Сколько раз в месяц',tripMin:'Минут туда и обратно',fees:'Разовые платежи при въезде, ฿',pool:'Бассейн и сад в месяц, ฿',bike:'Байк или машина с топливом в месяц, ฿',other:'Прочее в месяц, ฿',link:'Ссылка на объявление'},
+s:{rent:'аренда',term:'срок договора',deposit:'депозит',prepay:'аренда вперёд',power:'электричество',water:'вода',net:'интернет',trips:'поездки',fees:'разовые платежи',pool:'бассейн и сад',bike:'байк или машина',other:'прочее'},
+hint:{deposit:'обычно 2',prepay:'обычно 1'},
+g:['Электричество по счётчику','Дорога на работу или в школу','Остальное'],more:'Ещё строки: счётчик, дорога, байк, бассейн',less:'Скрыть эти строки',filled:'заполнено: {x}',auto:'посчитано ниже',
+month:'Всего в месяц, ฿',move:'На заселение, ฿',total:'За {n} мес., ฿',hours:'В дороге, часов в месяц',
+start:'Впишите аренду хотя бы в один столбец.',
+one:'{a}: {ta} за {n} мес. На заселение нужно {ma}.',
+two:'За {n} мес. дешевле {a}: {ta} против {tb}.',twoU:'Пока за {n} мес. дешевле {a}: {ta} против {tb}.',
+three:'За {n} мес. дешевле всех {a}: {ta}. {rest}.',same:'За {n} мес. выходит одинаково: {ta}.',
+lost:'{m} дешевле на {d} в месяц, но договор на {t} мес. Съедете раньше, и депозит {l} пропадёт.',
+flip:'Проживёте {t} мес., и дешевле станет {b}.',
+enter:'Заехать в {a} дороже на {d}: {ma} против {mx}.',
+miss:'«+ ?» значит, что сумма неполная. Не вписано: {x}.',bad:'Проверьте число: {x}.',
+rule:'{a}: депозит и аренда вперёд вместе больше трёх месяцев. С 4 сентября 2025 тем, кто сдаёт от трёх жилых объектов, при помесячной оплате столько брать нельзя.',ruleL:'Разбор юристов Tilleke & Gibbins',
+earlyH:'Если планы поменяются',earlyP:'Сколько всего потратите, если прожить другой срок.',after:'{n} мес.',inc:'с депозитом {x}',lose:'При выезде раньше срока депозит не вернут',half:'Если хозяин сдаёт от трёх жилых объектов, по правилам с 4 сентября 2025 после половины срока можно уехать, предупредив за 30 дней и закрыв счета. Тогда снимите галочку.',
+budH:'Хватит ли денег',budL:'Бюджет на месяц, ฿',cashL:'Есть на заселение, ฿',leftM:'Останется в месяц, ฿',leftC:'Останется после заселения, ฿',cap:'Аренда, которую потянете, ฿',capH:'при тех же счетах и депозите',
+howH:'Как считаем',how:['В месяц: аренда, счета, поездки, транспорт и прочее.','На заселение: аренда вперёд, депозит и разовые платежи.','За срок: расходы в месяц, умноженные на месяцы, и разовые платежи. Депозит прибавляем, только если вы съезжаете раньше договора и его не возвращают. В вашем договоре условия могут быть другими.','Если прожить дольше договора, берём ту же цену. Хозяин может её поменять.','Цифры хранятся в вашем браузере. В скопированной ссылке они стоят после знака # и на сервер не отправляются.'],
+foot:'Сделано в ARENTA, сервисе долгосрочной аренды в Таиланде: '},
+en:{title:'Thailand rent calculator: compare condos and houses',h1:'Which rental in Thailand works out cheaper',
+intro:'Fill in what you know from the listings. An empty cell means “don’t know”. Zero means “included in the rent”.',
+ex:'Show an example',copy:'Copy link',print:'Print',clear:'Clear',undo:'Undo',
+copied:'Link with your numbers copied.',nocopy:'The browser blocked copying. Take the link from the address bar.',cleared:'Everything cleared.',shared:'Opened from a shared link.',
+exNote:'The same condo in Jomtien on a six-month and a one-year lease. Prices from a listing on 24 December 2026. The listing gives no utility bills, so those cells are empty.',
+exA:'Laguna 3, six months',exB:'Laguna 3, one year',
+stayA:'I’ll stay',stayB:'months',add:'Add a home',del:'remove',ad:'listing',home:'Home',
+f:{rent:'Rent per month, ฿',term:'Lease length, months',deposit:'Deposit, in months of rent',prepay:'Rent paid upfront, months',power:'Electricity per month, ฿',water:'Water per month, ฿',net:'Internet per month, ฿',trips:'Travel per month, ฿',kwh:'Usage, kWh per month',tariff:'Price per kWh, ฿',tripCost:'Round trip, ฿',tripDays:'Trips per month',tripMin:'Minutes per round trip',fees:'One-off move-in fees, ฿',pool:'Pool and garden per month, ฿',bike:'Bike or car with fuel per month, ฿',other:'Anything else per month, ฿',link:'Link to the listing'},
+s:{rent:'rent',term:'lease length',deposit:'deposit',prepay:'rent paid upfront',power:'electricity',water:'water',net:'internet',trips:'travel',fees:'one-off fees',pool:'pool and garden',bike:'bike or car',other:'anything else'},
+hint:{deposit:'usually 2',prepay:'usually 1'},
+g:['Electricity by the meter','Getting to work or school','The rest'],more:'More rows: meter, travel, bike, pool',less:'Hide these rows',filled:'{x} filled in',auto:'worked out below',
+month:'Total per month, ฿',move:'To move in, ฿',total:'Over {n} mo., ฿',hours:'Travel, hours per month',
+start:'Enter the rent in at least one column.',
+one:'{a}: {ta} over {n} months. You need {ma} to move in.',
+two:'Over {n} months {a} is cheaper: {ta} against {tb}.',twoU:'So far {a} is cheaper over {n} months: {ta} against {tb}.',
+three:'Over {n} months {a} is the cheapest: {ta}. {rest}.',same:'Over {n} months they cost the same: {ta}.',
+lost:'{m} is {d} a month cheaper, but the lease runs {t} months. Leave early and the {l} deposit is gone.',
+flip:'Stay {t} months and {b} becomes cheaper.',
+enter:'Moving into {a} takes {d} more: {ma} against {mx}.',
+miss:'“+ ?” means the sum is incomplete. Missing: {x}.',bad:'Check this number: {x}.',
+rule:'{a}: deposit and upfront rent add up to more than three months. Since 4 September 2025, landlords with three or more residential units may not ask for that much on leases paid monthly.',ruleL:'Explained by law firm Tilleke & Gibbins',
+earlyH:'If your plans change',earlyP:'What you would spend in total for a different length of stay.',after:'{n} mo.',inc:'incl. deposit {x}',lose:'The deposit is not returned if I leave early',half:'If the landlord rents out three or more residential units, rules in force since 4 September 2025 let you leave after half of the term with 30 days’ notice and all bills paid. In that case untick the box.',
+budH:'Is the money enough',budL:'Budget per month, ฿',cashL:'Cash for moving in, ฿',leftM:'Left each month, ฿',leftC:'Left after moving in, ฿',cap:'Rent you can afford, ฿',capH:'with the same bills and deposit',
+howH:'How it is calculated',how:['Per month: rent, bills, travel, vehicle and anything else.','To move in: upfront rent, deposit and one-off fees.','Over the stay: monthly costs times months, plus one-off fees. The deposit is added only if you leave before the lease ends and it is not returned. Your lease may say otherwise.','If you stay longer than the lease, the same rent is used. The landlord may change it.','Your numbers stay in your browser. In a copied link they sit after the # sign and are not sent to a server.'],
+foot:'Made by ARENTA, a long-term rental service in Thailand: '},
+th:{title:'คำนวณค่าเช่าในไทย: เปรียบเทียบคอนโดและบ้านเช่า',h1:'เช่าที่ไหนในไทยถูกกว่ากัน',
+intro:'กรอกเท่าที่รู้จากประกาศ ช่องว่างหมายถึง “ไม่รู้” เลข 0 หมายถึง “รวมในค่าเช่าแล้ว”',
+ex:'ดูตัวอย่าง',copy:'คัดลอกลิงก์',print:'พิมพ์',clear:'ล้างข้อมูล',undo:'ย้อนกลับ',
+copied:'คัดลอกลิงก์พร้อมตัวเลขของคุณแล้ว',nocopy:'เบราว์เซอร์ไม่อนุญาตให้คัดลอก ใช้ลิงก์จากแถบที่อยู่แทน',cleared:'ล้างข้อมูลแล้ว',shared:'เปิดจากลิงก์ที่แชร์',
+exNote:'คอนโดห้องเดียวกันในจอมเทียน สัญญาหกเดือนและหนึ่งปี ราคาจากประกาศวันที่ 24 ธันวาคม 2569 ประกาศไม่ได้บอกค่าน้ำค่าไฟ จึงเว้นว่างไว้',
+exA:'Laguna 3 หกเดือน',exB:'Laguna 3 หนึ่งปี',
+stayA:'จะอยู่',stayB:'เดือน',add:'เพิ่มที่พัก',del:'ลบ',ad:'ประกาศ',home:'ที่พัก',
+f:{rent:'ค่าเช่าต่อเดือน (บาท)',term:'ระยะสัญญา (เดือน)',deposit:'เงินประกัน (กี่เดือนของค่าเช่า)',prepay:'ค่าเช่าล่วงหน้าตอนเข้าอยู่ (เดือน)',power:'ค่าไฟต่อเดือน (บาท)',water:'ค่าน้ำต่อเดือน (บาท)',net:'ค่าอินเทอร์เน็ตต่อเดือน (บาท)',trips:'ค่าเดินทางต่อเดือน (บาท)',kwh:'ใช้ไฟกี่หน่วยต่อเดือน',tariff:'ค่าไฟต่อหน่วย (บาท)',tripCost:'ค่าไปกลับ (บาท)',tripDays:'กี่ครั้งต่อเดือน',tripMin:'เวลาไปกลับ (นาที)',fees:'ค่าใช้จ่ายครั้งเดียวตอนเข้าอยู่ (บาท)',pool:'ค่าดูแลสระและสวนต่อเดือน (บาท)',bike:'มอเตอร์ไซค์หรือรถรวมน้ำมันต่อเดือน (บาท)',other:'อื่น ๆ ต่อเดือน (บาท)',link:'ลิงก์ประกาศ'},
+s:{rent:'ค่าเช่า',term:'ระยะสัญญา',deposit:'เงินประกัน',prepay:'ค่าเช่าล่วงหน้า',power:'ค่าไฟ',water:'ค่าน้ำ',net:'อินเทอร์เน็ต',trips:'ค่าเดินทาง',fees:'ค่าใช้จ่ายครั้งเดียว',pool:'สระและสวน',bike:'มอเตอร์ไซค์หรือรถ',other:'อื่น ๆ'},
+hint:{deposit:'ส่วนใหญ่ 2',prepay:'ส่วนใหญ่ 1'},
+g:['ค่าไฟตามมิเตอร์','เดินทางไปทำงานหรือโรงเรียน','รายการอื่น'],more:'แถวเพิ่มเติม: มิเตอร์ เดินทาง รถ สระ',less:'ซ่อนแถวเหล่านี้',filled:'กรอกแล้ว {x}',auto:'คำนวณจากด้านล่าง',
+month:'รวมต่อเดือน (บาท)',move:'เงินวันเข้าอยู่ (บาท)',total:'รวม {n} เดือน (บาท)',hours:'เวลาเดินทาง (ชั่วโมงต่อเดือน)',
+start:'กรอกค่าเช่าอย่างน้อยหนึ่งช่อง',
+one:'{a}: {ta} สำหรับ {n} เดือน วันเข้าอยู่ต้องใช้ {ma}',
+two:'อยู่ {n} เดือน {a} ถูกกว่า: {ta} เทียบกับ {tb}',twoU:'ตอนนี้ถ้าอยู่ {n} เดือน {a} ถูกกว่า: {ta} เทียบกับ {tb}',
+three:'อยู่ {n} เดือน {a} ถูกที่สุด: {ta} · {rest}',same:'อยู่ {n} เดือน ค่าใช้จ่ายเท่ากัน: {ta}',
+lost:'{m} ถูกกว่าเดือนละ {d} แต่สัญญา {t} เดือน ถ้าย้ายออกก่อนจะเสียเงินประกัน {l}',
+flip:'ถ้าอยู่ {t} เดือน {b} จะถูกกว่า',
+enter:'วันเข้าอยู่ {a} ต้องใช้เงินมากกว่า {d}: {ma} เทียบกับ {mx}',
+miss:'“+ ?” หมายถึงยอดยังไม่ครบ ยังไม่ได้กรอก: {x}',bad:'ตรวจสอบตัวเลข: {x}',
+rule:'{a}: เงินประกันรวมค่าเช่าล่วงหน้าเกินสามเดือน ตั้งแต่ 4 กันยายน 2568 ผู้ให้เช่าที่มีที่พักตั้งแต่สามหน่วยขึ้นไปเรียกเก็บเท่านี้ไม่ได้ สำหรับสัญญาที่จ่ายรายเดือน',ruleL:'คำอธิบายจากสำนักงานกฎหมาย Tilleke & Gibbins',
+earlyH:'ถ้าแผนเปลี่ยน',earlyP:'ค่าใช้จ่ายรวมถ้าอยู่นานเท่าอื่น',after:'{n} เดือน',inc:'รวมเงินประกัน {x}',lose:'ย้ายออกก่อนครบสัญญาแล้วไม่ได้เงินประกันคืน',half:'หากผู้ให้เช่ามีที่พักตั้งแต่สามหน่วยขึ้นไป ตามกฎที่ใช้ตั้งแต่ 4 กันยายน 2568 เมื่ออยู่ครบครึ่งสัญญาแล้วย้ายออกได้โดยแจ้งล่วงหน้า 30 วันและชำระค่าใช้จ่ายให้ครบ กรณีนี้ให้เอาเครื่องหมายออก',
+budH:'เงินพอไหม',budL:'งบต่อเดือน (บาท)',cashL:'เงินสำหรับวันเข้าอยู่ (บาท)',leftM:'เหลือต่อเดือน (บาท)',leftC:'เหลือหลังเข้าอยู่ (บาท)',cap:'ค่าเช่าที่จ่ายไหว (บาท)',capH:'ถ้าค่าใช้จ่ายอื่นและเงินประกันเท่าเดิม',
+howH:'วิธีคำนวณ',how:['ต่อเดือน: ค่าเช่า ค่าน้ำค่าไฟ ค่าเดินทาง ค่ารถ และอื่น ๆ','วันเข้าอยู่: ค่าเช่าล่วงหน้า เงินประกัน และค่าใช้จ่ายครั้งเดียว','ตลอดระยะที่อยู่: ค่าใช้จ่ายต่อเดือนคูณจำนวนเดือน บวกค่าใช้จ่ายครั้งเดียว เงินประกันจะบวกเฉพาะเมื่อย้ายออกก่อนครบสัญญาและไม่ได้คืน สัญญาของคุณอาจกำหนดต่างไป','ถ้าอยู่นานกว่าสัญญา ใช้ค่าเช่าเท่าเดิม เจ้าของอาจปรับราคาได้','ตัวเลขเก็บไว้ในเบราว์เซอร์ของคุณ ในลิงก์ที่คัดลอก ตัวเลขอยู่หลังเครื่องหมาย # และไม่ถูกส่งไปยังเซิร์ฟเวอร์'],
+foot:'จัดทำโดย ARENTA บริการเช่าที่พักระยะยาวในไทย: '}
+};
+// [min, max, whole number, money]
+const LIM={rent:[0,1e8,0,1],term:[1,120,1,0],deposit:[0,24,0,0],prepay:[0,60,0,0],power:[0,1e8,0,1],water:[0,1e8,0,1],net:[0,1e8,0,1],trips:[0,1e8,0,1],kwh:[0,1e6,0,1],tariff:[0,1000,0,0],tripCost:[0,1e6,0,1],tripDays:[0,200,0,0],tripMin:[0,1440,0,0],fees:[0,1e8,0,1],pool:[0,1e8,0,1],bike:[0,1e8,0,1],other:[0,1e8,0,1],stay:[1,120,1,0],budget:[0,1e8,0,1],cash:[0,1e8,0,1]};
+const MAIN=['rent','term','deposit','prepay','power','water','net','trips'],MORE=[['kwh','tariff'],['tripCost','tripDays','tripMin'],['fees','pool','bike','other','link']];
+const KEYS=['name',...MAIN,...MORE.flat()],MONTHLY=['power','water','net','trips','pool','bike','other'],KEY='rent-sheet';
+const $=id=>document.getElementById(id),empty=()=>Object.fromEntries(KEYS.map(k=>[k,'']));
+const fresh=()=>({stay:'',budget:'',cash:'',more:false,lose:true,homes:[empty(),empty()]});
+
+// --- numbers ---
+function num(s,money){
+ s=String(s).replace(/[\s\u00a0\u202f฿]/g,'');if(!s)return null;
+ let k=1;if(money&&/[кk]$/i.test(s)){k=1000;s=s.slice(0,-1)}
+ s=money&&/^\d{1,3}([.,]\d{3})+$/.test(s)?s.replace(/[.,]/g,''):s.replace(',','.');
+ return /^\d+(\.\d+)?$/.test(s)?Number(s)*k:NaN;
+}
+function read(o,k){const [lo,hi,int,money]=LIM[k],x=num(o[k],money);return x===null?null:!(x>=lo&&x<=hi)||(int&&x%1)?NaN:x}
+function values(h){
+ const v={bad:[]};for(const k in LIM)if(k in h){const x=read(h,k);v[k]=Number.isNaN(x)?(v.bad.push(k),null):x}
+ v.autoPower=v.kwh!==null&&v.tariff!==null;if(v.autoPower)v.power=v.kwh*v.tariff;
+ v.autoTrips=v.tripCost!==null&&v.tripDays!==null;if(v.autoTrips)v.trips=v.tripCost*v.tripDays;
+ return v;
+}
+// Cost of living in one home for `stay` months. Unknown values count as 0 and are listed in `gaps`.
+function cost(v,stay,lose,all){
+ const z=x=>x===null?0:x,gap=k=>v[k]===null&&(!['trips','pool','bike','other','fees'].includes(k)||all.some(o=>o[k]!==null));
+ const bills=MONTHLY.reduce((s,k)=>s+z(v[k]),0),rent=z(v.rent),deposit=rent*z(v.deposit),early=v.term!==null&&stay<v.term,lost=early&&lose?deposit:0;
+ const billGaps=MONTHLY.filter(gap),moveGaps=['deposit','prepay','fees'].filter(gap);
+ const totalGaps=[...billGaps,...(gap('fees')?['fees']:[]),...(gap('term')?['term']:[]),...(early&&lose&&gap('deposit')?['deposit']:[])];
+ return {bills,month:rent+bills,move:rent*z(v.prepay)+deposit+z(v.fees),total:rent*Math.max(stay,z(v.prepay))+bills*stay+z(v.fees)+lost,lost,
+  hours:v.tripMin!==null&&v.tripDays!==null?v.tripMin*v.tripDays/60:null,billGaps,moveGaps,totalGaps};
+}
+const argmin=(a,f)=>a.reduce((m,x)=>f(x)<f(m)?x:m);
+
+// --- state ---
+let L,lang,S=fresh(),back=null,note='';
+function clean(o){
+ const c=fresh(),str=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+ if(!o||!Array.isArray(o.homes)||!o.homes.length)return null;
+ for(const k of ['stay','budget','cash'])c[k]=str(o[k],14);
+ c.more=!!o.more;c.lose=o.lose!==false;
+ c.homes=o.homes.slice(0,3).map(h=>Object.fromEntries(KEYS.map(k=>[k,str(h&&h[k],k==='link'?500:k==='name'?60:14)])));
+ return c;
+}
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const save=()=>store.set(KEY,JSON.stringify(S));
+const pack=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unpack=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const tryClean=f=>{try{return clean(f())}catch{return null}};
+
+// --- output helpers ---
+const n0=x=>Math.round(x).toLocaleString(lang==='ru'?'ru-RU':'en-US');
+const baht=x=>lang==='ru'?n0(x)+'\u00a0฿':'฿'+n0(x);
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const nameOf=i=>S.homes[i].name.trim()||L.home+' '+(i+1);
+const q=i=>(lang==='ru'?['«','»']:['“','”']).join(nameOf(i));
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const btn=(text,fn)=>{const b=el('button','',text);b.type='button';b.onclick=fn;return b};
+function row(label,cells,cls='',hint){
+ const r=el('div','row '+cls),l=el('div','lab',label);r.setAttribute('role','row');l.setAttribute('role','rowheader');
+ if(hint)l.append(' ',el('small','',hint));
+ r.append(l,...cells);cells.forEach(c=>c.setAttribute('role','cell'));return r;
+}
+function val(text,{best,neg,small}={}){const c=el('div','val'+(best?' best':'')+(neg?' neg':''),text);if(small)c.append(el('small','',small));return c}
+const cells=f=>S.homes.map((_,i)=>f(i));
+
+// --- form ---
+function field(i,k){
+ const w=el('div'),e=el('input');e.value=S.homes[i][k];e.dataset.i=i;e.dataset.k=k;e.maxLength=k==='link'?500:14;e.autocomplete='off';
+ if(k==='link'){e.inputMode='url';e.placeholder='https://'}else{e.inputMode='decimal';e.placeholder='?'}
+ e.oninput=()=>{S.homes[i][k]=e.value;update()};
+ e.onblur=()=>{if(k in LIM&&!e.readOnly){const x=read(S.homes[i],k);if(x!==null&&!Number.isNaN(x)&&LIM[k][3]&&x%1===0){S.homes[i][k]=e.value=n0(x);save()}}};
+ e.onkeydown=ev=>{if(ev.key!=='Enter')return;const a=[...$('sheet').querySelectorAll('input[data-i="'+i+'"]')].filter(x=>x.offsetParent&&!x.readOnly);const nx=a[a.indexOf(e)+1];if(nx){nx.focus();nx.select()}else e.blur()};
+ w.append(e);return w;
+}
+function build(){
+ document.documentElement.lang=lang;document.title=L.title;document.documentElement.style.setProperty('--n',S.homes.length);document.body.className='n'+S.homes.length;
+ $('langs').replaceChildren(...[['ru','Русский'],['en','English'],['th','ไทย']].map(([k,t])=>{const b=btn(t,()=>{for(const h of S.homes)for(const x of ['exA','exB'])if(h.name===L[x])h.name=T[k][x];lang=k;L=T[k];store.set(KEY+'-lang',k);build()});b.lang=k;b.setAttribute('aria-pressed',k===lang);return b}));
+ for(const [id,k] of Object.entries({h1:'h1',intro:'intro',stayA:'stayA',stayB:'stayB',add:'add',earlyH:'earlyH',earlyP:'earlyP',loseL:'lose',budH:'budH',budL:'budL',cashL:'cashL',howH:'howH'}))$(id).textContent=L[k];
+ $('acts').replaceChildren(btn(L.ex,()=>swap(example(),'exNote')),btn(L.copy,copyLink),btn(L.print,()=>print()),btn(L.clear,()=>swap(fresh(),'cleared')),...(back?[btn(L.undo,()=>{S=back;back=null;note='';build()})]:[]));
+ $('msg').textContent=note?L[note]:'';
+ $('add').hidden=S.homes.length>2;$('add').onclick=()=>{S.homes.push(empty());build()};
+ $('stay').value=S.stay;$('budget').value=S.budget;$('cash').value=S.cash;$('lose').checked=S.lose;
+ const head=row('',cells(i=>{
+  const w=el('div'),e=el('input'),sub=el('div','sub');e.value=S.homes[i].name;e.placeholder=L.home+' '+(i+1);e.maxLength=60;e.setAttribute('aria-label',L.home+' '+(i+1));
+  e.oninput=()=>{S.homes[i].name=e.value;update()};
+  const a=el('a','',L.ad);a.id='ad'+i;a.target='_blank';a.rel='noopener nofollow';sub.append(a);
+  if(S.homes.length>1){const b=btn(L.del,()=>{S.homes.splice(i,1);build()});b.setAttribute('aria-label',L.del+': '+nameOf(i));sub.append(b)}
+  w.append(e,sub);return w}),'head');
+ const law=el('a','',L.ruleL);law.href='https://www.tilleke.com/insights/thailand-strengthens-controls-on-residential-lease-contracts/27/';$('half').replaceChildren(L.half+' ',law);
+ const line=k=>row(L.f[k],cells(i=>field(i,k)),'',L.hint[k]);
+ const more=el('div');more.hidden=!S.more;MORE.forEach((g,j)=>more.append(el('div','grp',L.g[j]),...g.map(line)));
+ const tog=btn('',()=>{S.more=!S.more;build()});tog.id='tog';tog.setAttribute('aria-expanded',S.more);
+ const out=el('div');out.id='out';out.style.display='contents';
+ $('sheet').replaceChildren(head,...MAIN.map(line),tog,more,out);
+ $('how').replaceChildren(...L.how.map(x=>el('li','',x)));
+ const link=el('a','','arenta.app');link.href='https://arenta.app/?utm_source=github&utm_medium=referral&utm_campaign=thailand_rental_guide&utm_content='+lang+'_calculator';$('foot').replaceChildren(L.foot,link);
+ update();
+}
+function update(){
+ save();
+ const V=S.homes.map(values),R=V.map((v,i)=>i).filter(i=>V[i].rent!==null),terms=R.map(i=>V[i].term).filter(x=>x!==null);
+ const own=read(S,'stay'),auto=terms.length?Math.min(...terms):12,stay=own||auto,plus=g=>g.length?' + ?':'';
+ $('stay').placeholder=auto;for(const k of ['stay','budget','cash'])$(k).setAttribute('aria-invalid',Number.isNaN(read(S,k)));
+ $('sheet').querySelectorAll('input[data-k]').forEach(e=>{
+  const i=+e.dataset.i,k=e.dataset.k,v=V[i],a=(k==='power'&&v.autoPower)||(k==='trips'&&v.autoTrips);
+  if(a){e.value=n0(v[k]);e.readOnly=true;e.title=L.auto}else if(e.readOnly){e.readOnly=false;e.title='';e.value=S.homes[i][k]}
+  e.setAttribute('aria-invalid',v.bad.includes(k));e.setAttribute('aria-label',(L.f[k])+', '+nameOf(i));
+ });
+ S.homes.forEach((h,i)=>{const a=$('ad'+i),ok=/^https?:\/\/\S+$/i.test(h.link.trim());a.hidden=!ok;if(ok)a.href=h.link.trim();else a.removeAttribute('href')});
+ const extra=S.homes.reduce((s,h)=>s+MORE.flat().filter(k=>k!=='link'&&h[k].trim()).length,0);
+ $('tog').textContent=S.more?L.less:L.more+(extra?' ('+fill(L.filled,{x:extra})+')':'');
+ const C=V.map(v=>cost(v,stay,S.lose,R.map(j=>V[j]))),has=i=>R.includes(i),many=R.length>1;
+ const mark=(f)=>{if(!many)return()=>false;const m=Math.min(...R.map(i=>Math.round(f(C[i])))),tie=R.every(i=>Math.round(f(C[i]))===m);return i=>!tie&&Math.round(f(C[i]))===m};
+ const bM=mark(c=>c.month),bE=mark(c=>c.move),bT=mark(c=>c.total),dash='–';
+ $('out').replaceChildren(
+  row(L.month,cells(i=>has(i)?val(n0(C[i].month)+plus(C[i].billGaps),{best:bM(i)}):val(dash)),'first'),
+  row(L.move,cells(i=>has(i)?val(n0(C[i].move)+plus(C[i].moveGaps),{best:bE(i)}):val(dash))),
+  ...(C.some(c=>c.hours!==null)?[row(L.hours,cells(i=>val(C[i].hours===null?'?':C[i].hours.toLocaleString(lang==='ru'?'ru-RU':'en-US',{maximumFractionDigits:1}))))]:[]),
+  row(fill(L.total,{n:stay}),cells(i=>has(i)?val(n0(C[i].total)+plus(C[i].totalGaps),{best:bT(i)}):val(dash)),'total'));
+
+ // --- plain-language result ---
+ const say=[],by=[...R].sort((a,b)=>C[a].total-C[b].total),a=by[0];
+ if(!R.length)say.push(L.start);
+ else if(!many)say.push(fill(L.one,{a:q(a),ta:baht(C[a].total)+plus(C[a].totalGaps),ma:baht(C[a].move)+plus(C[a].moveGaps),n:stay}));
+ else{
+  const sum=i=>baht(C[i].total)+plus(C[i].totalGaps),unsure=R.some(i=>C[i].totalGaps.length);
+  if(R.every(i=>Math.round(C[i].total)===Math.round(C[a].total)))say.push(fill(L.same,{n:stay,ta:sum(a)}));
+  else{
+   say.push(R.length===2?fill(unsure?L.twoU:L.two,{n:stay,a:q(a),ta:sum(a),tb:sum(by[1])}):fill(L.three,{n:stay,a:q(a),ta:sum(a),rest:by.slice(1).map(i=>q(i)+': '+sum(i)).join('. ')}));
+   const m=argmin(R,i=>C[i].month);
+   if(m!==a&&C[m].month<C[a].month&&C[m].lost)say.push(fill(L.lost,{m:q(m),d:baht(C[a].month-C[m].month),t:V[m].term,l:baht(C[m].lost)}));
+   const end=Math.max(stay,...terms),win=n=>argmin(R,i=>cost(V[i],n,S.lose,V).total);
+   for(let n=stay+1;n<=end;n++){const w=win(n);if(w!==a){let hold=true;for(let k=n;k<=end;k++)hold=hold&&win(k)===w;if(hold)say.push(fill(L.flip,{t:n,b:q(w)}));break}}
+   const x=argmin(R,i=>C[i].move);
+   if(C[x].move<C[a].move&&!C[x].moveGaps.length&&!C[a].moveGaps.length)say.push(fill(L.enter,{a:q(a),d:baht(C[a].move-C[x].move),ma:baht(C[a].move),mx:baht(C[x].move)}));
+  }
+ }
+ const gaps=R.map(i=>[i,[...new Set([...C[i].totalGaps,...C[i].moveGaps])].map(k=>L.s[k]).join(', ')]).filter(g=>g[1]);
+ const notes=[];
+ if(gaps.length)notes.push(fill(L.miss,{x:gaps.length===R.length&&gaps.every(g=>g[1]===gaps[0][1])?gaps[0][1]:gaps.map(g=>q(g[0])+': '+g[1]).join('; ')}));
+ const bad=V.flatMap((v,i)=>v.bad.map(k=>q(i)+', '+(L.s[k]||L.f[k])));if(bad.length)notes.push(fill(L.bad,{x:bad.join('; ')}));
+ $('say').replaceChildren(...say.map(x=>el('p','',x)),...notes.map(x=>el('p','note',x)),...R.filter(i=>V[i].deposit!==null&&V[i].prepay!==null&&V[i].deposit+V[i].prepay>3).map(i=>{const p=el('p','note',fill(L.rule,{a:q(i)})+' '),k=el('a','',L.ruleL);k.href='https://www.tilleke.com/insights/thailand-strengthens-controls-on-residential-lease-contracts/27/';p.append(k);return p}));
+
+ // --- other lengths of stay ---
+ $('early').hidden=!R.length||!terms.length;
+ const top=Math.max(12,stay,...terms),list=[...new Set([3,6,9,12,stay,...terms])].filter(n=>n<=top).sort((x,y)=>x-y);
+ const names=()=>row('',cells(i=>val(nameOf(i))),'head');
+ $('earlyT').replaceChildren(names(),...list.map(n=>{
+  const c=V.map(v=>cost(v,n,S.lose,R.map(j=>V[j]))),m=Math.min(...R.map(i=>Math.round(c[i].total))),tie=R.every(i=>Math.round(c[i].total)===m);
+  return row(fill(L.after,{n}),cells(i=>has(i)?val(n0(c[i].total)+plus(c[i].totalGaps),{best:many&&!tie&&Math.round(c[i].total)===m,small:c[i].lost?fill(L.inc,{x:n0(c[i].lost)}):''}):val(dash)));
+ }));
+
+ // --- budget ---
+ const ok=x=>x!==null&&!Number.isNaN(x),bud=read(S,'budget'),cash=read(S,'cash'),left=(x,g)=>val((x<0?'−':'')+n0(Math.abs(x))+(g.length?' − ?':''),{neg:x<0}),B=[];
+ if(R.length&&(ok(bud)||ok(cash))){
+  B.push(names());
+  if(ok(bud))B.push(row(L.leftM,cells(i=>has(i)?left(bud-C[i].month,C[i].billGaps):val(dash))));
+  if(ok(cash))B.push(row(L.leftC,cells(i=>has(i)?left(cash-C[i].move,C[i].moveGaps):val(dash))));
+  B.push(row(L.cap,cells(i=>{if(!has(i))return val(dash);const up=(V[i].deposit||0)+(V[i].prepay||0),c=Math.min(ok(bud)?bud-C[i].bills:Infinity,ok(cash)&&up?(cash-(V[i].fees||0))/up:Infinity);return val(c===Infinity?dash:n0(Math.max(0,Math.floor(c))))}),'',L.capH));
+ }
+ $('budT').replaceChildren(...B);
+}
+// --- actions ---
+function swap(next,msg){back=S;S=next;note=msg;build()}
+function example(){
+ const s=fresh(),link='https://arenta.app/property/condo-1br-chonburi-pattaya-jomtien-3312/';
+ Object.assign(s.homes[0],{name:L.exA,rent:n0(15000),term:'6',deposit:'2',prepay:'1',link});
+ Object.assign(s.homes[1],{name:L.exB,rent:n0(13000),term:'12',deposit:'2',prepay:'1',link});return s;
+}
+async function copyLink(){
+ const url=location.href.split('#')[0]+'#'+pack(S);let ok=true;
+ try{await navigator.clipboard.writeText(url)}catch{const t=el('textarea');t.value=url;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}
+ if(!ok)history.replaceState(null,'',url);$('msg').textContent=ok?L.copied:L.nocopy;
+}
+for(const k of ['stay','budget','cash']){$(k).oninput=e=>{S[k]=e.target.value;update()};if(k!=='stay')$(k).onblur=e=>{const x=read(S,k);if(x!==null&&!Number.isNaN(x)){S[k]=e.target.value=n0(x);save()}}}
+$('lose').onchange=e=>{S.lose=e.target.checked;update()};
+
+const pick=[new URLSearchParams(location.search).get('lang'),store.get(KEY+'-lang'),(navigator.language||'').slice(0,2).toLowerCase(),'en'];
+lang=pick.find(x=>Object.hasOwn(T,x));L=T[lang];
+const mine=tryClean(()=>JSON.parse(store.get(KEY)));
+const shared=location.hash.length>1?tryClean(()=>unpack(location.hash.slice(1))):null;
+if(shared){S=shared;back=mine;note='shared';history.replaceState(null,'',location.href.split('#')[0])}else if(mine)S=mine;
+build();
+</script>
+</body>
+</html>
