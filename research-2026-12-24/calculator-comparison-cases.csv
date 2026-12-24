@@ -1,0 +1,6 @@
+listing_id,property_name,lease_months,rent_thb_month,deposit_thb,advance_months,advance_status,move_in_rent_plus_deposit_thb,lease_rent_only_thb,lease_cash_including_deposit_thb,confirmed_included,unknown_not_zero
+"5c17","Treetop","6","15000","15000","1","stated","30000","90000","105000","Wi-Fi; monthly cleaning","water; electricity amount; commute; other costs"
+"3312","Laguna Beach Resort 3","6","15000","30000","1","stated","45000","90000","120000","none verified","Wi-Fi cost; water; electricity; commute; other costs"
+"4c61","Wongamat Tower 1BR","6","39000","39000","1","assumed/confirm","78000","234000","273000","none verified","advance months; Wi-Fi; utilities; commute; other costs"
+"2b05","Pong pool villa","12","65000","130000",,"not specified",,"780000","910000","pool and garden maintenance","advance months; water; power; Wi-Fi; commute; other costs"
+"913d","Huay Yai pool villa","12","65000","130000",,"not specified",,"780000","910000","none verified","advance months; pool and garden maintenance; water; power; Wi-Fi; commute; other costs"
